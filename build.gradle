@@ -1,0 +1,106 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "worldtimeline" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    inputs.property 'loader_version', project.loader_version
+    filteringCharset 'UTF-8'
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version,
+                'minecraft_version': project.minecraft_version,
+                'loader_version': project.loader_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:unchecked'])
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+tasks.register('verifyCoreIsolation') {
+    group = 'verification'
+    description = 'Fails when pure-Java core classes reference Minecraft, Fabric or other mod layers.'
+
+    def forbidden = ~/\b(net\.minecraft|net\.fabricmc|com\.mojang|org\.spongepowered|dev\.worldtimeline\.(platform|server|network|client))\b/
+    def coreSources = fileTree('src/main/java/dev/worldtimeline/core') {
+        include '**/*.java'
+    }
+    inputs.files(coreSources)
+
+    doLast {
+        def violations = []
+        coreSources.each { source ->
+            source.readLines().eachWithIndex { line, index ->
+                if (forbidden.matcher(line).find()) {
+                    violations << "${source}:${index + 1}: ${line.trim()}".toString()
+                }
+            }
+        }
+        if (!violations.isEmpty()) {
+            throw new GradleException("Core isolation violated:\n" + violations.join('\n'))
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn 'verifyCoreIsolation'
+}
+
+tasks.named('check') {
+    dependsOn 'verifyCoreIsolation'
+}
+
+jar {
+    inputs.property 'archivesName', project.base.archivesName
+
+    from('LICENSE') {
+        rename { "${it}_${inputs.properties.archivesName}" }
+    }
+}

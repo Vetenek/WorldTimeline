@@ -1,0 +1,20 @@
+{
+  "key.categories.worldtimeline": "WorldTimeline",
+  "key.worldtimeline.open_menu": "Open WorldTimeline",
+  "key.worldtimeline.quick_save": "Quick Manual Checkpoint",
+  "key.worldtimeline.pos1": "Set Selection Pos 1",
+  "key.worldtimeline.pos2": "Set Selection Pos 2",
+  "key.worldtimeline.toggle_overlay": "Toggle Selection & Diff Overlay",
+  "gui.worldtimeline.title": "WorldTimeline",
+  "gui.worldtimeline.tab.timeline": "Timeline",
+  "gui.worldtimeline.tab.area": "Tracking Area",
+  "gui.worldtimeline.tab.schedule": "Schedule & Retention",
+  "gui.worldtimeline.tab.archives": "Archives",
+  "gui.worldtimeline.action.save_now": "Save Checkpoint",
+  "gui.worldtimeline.action.refresh": "Refresh",
+  "gui.worldtimeline.action.preview_restore": "Preview Restore",
+  "gui.worldtimeline.action.confirm_restore": "Confirm Restore",
+  "gui.worldtimeline.action.cancel_restore": "Cancel",
+  "gui.worldtimeline.action.clear_ghosts": "Hide 3D Preview",
+  "gui.worldtimeline.action.stop_tracking": "Stop Tracking"
+}

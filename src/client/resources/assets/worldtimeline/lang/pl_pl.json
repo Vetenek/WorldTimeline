@@ -1,0 +1,20 @@
+{
+  "key.categories.worldtimeline": "WorldTimeline",
+  "key.worldtimeline.open_menu": "Otwórz WorldTimeline",
+  "key.worldtimeline.quick_save": "Szybki punkt kontrolny",
+  "key.worldtimeline.pos1": "Ustaw róg zaznaczenia 1",
+  "key.worldtimeline.pos2": "Ustaw róg zaznaczenia 2",
+  "key.worldtimeline.toggle_overlay": "Przełącz podgląd 3D i zaznaczenia",
+  "gui.worldtimeline.title": "WorldTimeline",
+  "gui.worldtimeline.tab.timeline": "Oś czasu",
+  "gui.worldtimeline.tab.area": "Obszar śledzenia",
+  "gui.worldtimeline.tab.schedule": "Harmonogram i retencja",
+  "gui.worldtimeline.tab.archives": "Archiwa",
+  "gui.worldtimeline.action.save_now": "Zapisz teraz",
+  "gui.worldtimeline.action.refresh": "Odśwież",
+  "gui.worldtimeline.action.preview_restore": "Podgląd przywracania",
+  "gui.worldtimeline.action.confirm_restore": "Potwierdź przywrócenie",
+  "gui.worldtimeline.action.cancel_restore": "Anuluj",
+  "gui.worldtimeline.action.clear_ghosts": "Ukryj podgląd 3D",
+  "gui.worldtimeline.action.stop_tracking": "Zatrzymaj śledzenie"
+}

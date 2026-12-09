@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "worldtimeline",
+  "version": "${version}",
+  "name": "WorldTimeline",
+  "description": "A browsable, interactive history of your Minecraft world. Record changes over time, compare snapshots, preview differences in-world, and safely restore selected areas without touching the rest of the world.",
+  "authors": [
+    "WorldTimeline Contributors"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.worldtimeline.WorldTimelineMod"
+    ],
+    "client": [
+      "dev.worldtimeline.client.WorldTimelineClientMod"
+    ]
+  },
+  "mixins": [
+    "worldtimeline.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
