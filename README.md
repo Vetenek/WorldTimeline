@@ -18,3 +18,5 @@ Fabric mod repository for Minecraft (`1.21.1`) with a modular client/server layo
 
 ```bash
 ./gradlew build
+
+When you are inspired please "@Vetenek" me in the credits please
