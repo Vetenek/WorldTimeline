@@ -42,15 +42,15 @@ class TimelineDtosTest {
         ChunkKey chunkKey = new ChunkKey(0, 0);
         long p1 = PackedPos.pack(2, 65, 3);
         long p2 = PackedPos.pack(4, 66, 5);
-        BlockDiff added = new BlockDiff(p1, BlockKey.AIR, BlockKey.of("minecraft:stone"));
-        BlockDiff removed = new BlockDiff(p2, BlockKey.of("minecraft:oak_planks"), BlockKey.AIR);
+        BlockDiff added = new BlockDiff(p1, BlockKey.AIR, new BlockKey("minecraft:stone"));
+        BlockDiff removed = new BlockDiff(p2, new BlockKey("minecraft:oak_planks"), BlockKey.AIR);
 
         SortedMap<ChunkKey, ChunkDiff> chunks = new TreeMap<>();
         chunks.put(chunkKey, new ChunkDiff(chunkKey, List.of(added, removed), List.of()));
         WorldDiff diff = new WorldDiff(chunks, new TreeSet<>());
 
-        WorldImage emptyWorld = new WorldImage(Map.of(chunkKey, new ChunkImage(chunkKey, List.of(), Map.of())));
-        RestorePlan plan = new RestorePlan(targetId, area, List.of(), SortedSet.class.cast(new TreeSet<>()), "fp-test");
+        WorldImage emptyWorld = new WorldImage(new TreeMap<>(Map.of(chunkKey, new ChunkImage(chunkKey, List.of(), new TreeMap<>()))));
+        RestorePlan plan = new RestorePlan(area, List.of(), new TreeSet<>());
         RestorePreview preview = new RestorePreview(targetId, area, emptyWorld, diff.stats(), plan);
 
         TimelineDtos.RestorePreviewDto dto = TimelineDtos.RestorePreviewDto.fromPreview(preview, 7L, diff);

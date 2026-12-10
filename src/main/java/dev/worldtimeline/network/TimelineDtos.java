@@ -479,8 +479,8 @@ public final class TimelineDtos {
     }
 
     public static <T> PacketCodec<RegistryByteBuf, T> codec(
-            PacketCodec.ValueFirstEncoder<RegistryByteBuf, T> encoder,
+            net.minecraft.network.codec.PacketEncoder<RegistryByteBuf, T> encoder,
             net.minecraft.network.codec.PacketDecoder<RegistryByteBuf, T> decoder) {
-        return PacketCodec.of(encoder, decoder);
+        return PacketCodec.of((value, buf) -> encoder.encode(buf, value), decoder);
     }
 }
